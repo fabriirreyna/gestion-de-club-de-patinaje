@@ -91,3 +91,68 @@
     font-family: var(--font-heading);
   }
 }
+
+@keyframes login-enter-bottom {
+  from {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes login-enter-right {
+  from {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.login-enter-bottom {
+  animation: login-enter-bottom 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.login-enter-right {
+  animation: login-enter-right 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .login-enter-bottom,
+  .login-enter-right {
+    animation: none;
+  }
+}
+
+@keyframes entrar-izquierda {
+  from {
+    opacity: 0;
+    transform: translateX(-100vw);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.entrar-izquierda {
+  animation: entrar-izquierda 1s ease-out both;
+}
+
+@keyframes rodar {
+  from {
+    transform: translateX(-100vw) rotate(-720deg);
+  }
+  to {
+    transform: translateX(0) rotate(0deg);
+  }
+}
+
+.rodar {
+  animation: rodar 1.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}

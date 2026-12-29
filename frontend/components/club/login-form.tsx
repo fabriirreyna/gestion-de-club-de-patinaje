@@ -60,7 +60,7 @@ export function LoginForm() {
   }
 
   return (
-    <form className="flex flex-col gap-5" onSubmit={handleSubmit}>
+    <form className="flex flex-col gap-5 [&_label]:text-white [&_p:not([role=alert])]:text-white [&_input]:bg-white [&_input]:text-black" onSubmit={handleSubmit}>
       <Field label="DNI" htmlFor="login-dni">
         <TextInput
           id="login-dni"
@@ -96,17 +96,22 @@ export function LoginForm() {
         </p>
       )}
 
-      <Button type="submit" size="lg" className="h-11" disabled={loading}>
+      <Button
+        type="submit"
+        size="lg"
+        className="h-12 rounded-full bg-[#6d28d9] font-semibold text-white transition hover:bg-[#5b21b6] focus-visible:border-[#6d28d9] focus-visible:ring-[#a855f7]/40  cursor-pointer transition-all duration-150 hover:-translate-y-1 hover:shadow-lg hover:shadow-violet-500/40 active:translate-y-0.5 active:shadow-none"
+        disabled={loading}
+      >
         {loading ? 'Ingresando...' : 'Entrar'}
       </Button>
 
-      <div className="flex flex-col items-center gap-2 text-center text-sm text-muted-foreground">
-        <Link href="/cambiar-contrasena" className="font-medium text-primary hover:underline">
+      <div className="flex flex-col items-center gap-2 text-center text-sm text-white/90">
+        <Link href="/cambiar-contrasena" className="font-medium text-black hover:underline">
           Cambiar mi contraseña
         </Link>
         <p>
           ¿Primera vez en el club?{' '}
-          <Link href="/registro" className="font-medium text-primary hover:underline">
+          <Link href="/registro" className="font-medium text-black hover:underline">
             Agendá una clase de prueba
           </Link>
         </p>
