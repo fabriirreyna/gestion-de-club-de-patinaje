@@ -15,8 +15,8 @@ Este repo es **solo la interfaz**. Todos los datos son de ejemplo (`lib/data.ts`
 ## Cómo correrlo
 
 ```bash
-pnpm install
-pnpm dev
+npm install
+npm run dev
 ```
 
 Abrí `http://localhost:3000`. En el login, el selector **"Vista de demo"** (Alumna / Profesora / Dueña) te deja recorrer cada panel sin backend. Cualquier email y contraseña sirven.
