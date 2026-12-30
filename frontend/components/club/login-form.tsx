@@ -60,7 +60,7 @@ export function LoginForm() {
   }
 
   return (
-    <form className="flex flex-col gap-5 [&_label]:text-white [&_p:not([role=alert])]:text-white [&_input]:bg-white [&_input]:text-black" onSubmit={handleSubmit}>
+    <form className="flex flex-col gap-5 [&_label]:text-white [&_p:not([role=alert])]:text-white [&_input]:bg-white [&_input]:text-black [&_label]:text-lg [&_input]:text-lg [&_p]:text-base" onSubmit={handleSubmit}>
       <Field label="DNI" htmlFor="login-dni">
         <TextInput
           id="login-dni"

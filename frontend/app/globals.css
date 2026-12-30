@@ -156,3 +156,7 @@
 .rodar {
   animation: rodar 1.8s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
+
+html {
+  font-size: 112.5%; /* 18px en vez de 16px */
+}
