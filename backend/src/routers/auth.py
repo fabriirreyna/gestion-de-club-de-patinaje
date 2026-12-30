@@ -1,9 +1,11 @@
 import os
-from fastapi import APIRouter, Response, status
+from typing import Annotated
+from fastapi import APIRouter, Depends, Response, status    
 
-from src.core.security import ACCESS_TOKEN_EXPIRE_DAYS, COOKIE_NAME
+from src.core.security import ACCESS_TOKEN_EXPIRE_DAYS, COOKIE_NAME, get_current_user
 from src.database.db import SessionDep
-from src.schemas.auth import LoginRequest, LoginUserResponse
+from src.database.models import User
+from src.schemas.auth import LoginRequest, LoginUserResponse, MeResponse
 from src.services import auth_service
 
 router = APIRouter(prefix="/api/auth", tags=["Auth"])
@@ -25,3 +27,7 @@ def login(login_data: LoginRequest, response: Response, db: SessionDep):
         max_age=ACCESS_TOKEN_EXPIRE_DAYS * 24 * 60 * 60,
     )
     return user
+
+@router.get("/me", response_model=MeResponse, status_code=status.HTTP_200_OK)
+def get_me(current_user: Annotated[User, Depends(get_current_user)],db: SessionDep):
+    return auth_service.get_me(db=db, current_user=current_user)

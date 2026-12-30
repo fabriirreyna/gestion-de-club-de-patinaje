@@ -15,3 +15,12 @@ class LoginUserResponse(BaseModel):
     must_change_password: bool
 
     model_config = {"from_attributes": True}
+
+class MeResponse(BaseModel):
+    id: int
+    dni: str
+    email: str
+    first_name: str
+    last_name: str
+    role: UserRole
+    must_change_password: bool
