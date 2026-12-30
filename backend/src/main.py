@@ -4,7 +4,7 @@ from sqlalchemy.orm import Session
 
 from src.database.db import Base, engine
 from src.database.seed import seed_initial_admin
-from src.routers import auth, tasks, users
+from src.routers import auth
 
 
 @asynccontextmanager
@@ -23,6 +23,5 @@ app = FastAPI(
     lifespan=lifespan,
 )
 
-#app.include_router(auth.router)
+app.include_router(auth.router)
 #app.include_router(users.router)
-#app.include_router(tasks.router)
