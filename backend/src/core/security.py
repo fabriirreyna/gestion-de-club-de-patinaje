@@ -27,11 +27,12 @@ def verify_password(plain_password: str, hashed_password: str) -> bool:
     return password_hash.verify(plain_password, hashed_password)
 
 def create_access_token(user_id: int, rol: str) -> str:
-    """Genera un JWT con { sub, rol, exp } según RF 1.2."""
-    expire = datetime.now(timezone.utc) + timedelta(days=ACCESS_TOKEN_EXPIRE_DAYS)
+    now = datetime.now(timezone.utc)
+    expire = now + timedelta(days=ACCESS_TOKEN_EXPIRE_DAYS)
     payload = {
         "sub": str(user_id),
         "rol": rol,
+        "iat": int(now.timestamp()),
         "exp": expire,
     }
     return jwt.encode(payload, SECRET_KEY, algorithm=ALGORITHM)
@@ -61,6 +62,13 @@ def get_current_user(
     user = db.query(User).filter(User.id == int(user_id)).first()
     if user is None or not user.is_active:
         raise credentials_exception
+
+    if user.password_changed_at is not None:
+        token_iat = payload.get("iat")
+        changed_ts = int(user.password_changed_at.timestamp())
+        if token_iat is None or token_iat < changed_ts:
+            raise credentials_exception
+        
     return user
 
 
@@ -74,3 +82,12 @@ def require_roles(*allowed_roles: UserRole):
             )
         return current_user
     return role_checker
+
+def normalize_dni(dni: str) -> str:
+    """Elimina puntos y espacios del DNI. Ej: '30.112.334' -> '30112334'."""
+    return dni.replace(".", "").strip()
+
+def build_initial_password_hash(dni: str) -> str:
+    """Genera el hash de la contraseña inicial a partir del DNI sin puntos (RF 1.6)."""
+    clean_dni = normalize_dni(dni)
+    return get_password_hash(clean_dni)

@@ -24,3 +24,8 @@ class MeResponse(BaseModel):
     last_name: str
     role: UserRole
     must_change_password: bool
+
+class ChangePasswordRequest(BaseModel):
+    dni: str = Field(..., min_length=6, max_length=12, examples=["30.112.334"])
+    actual: str = Field(..., min_length=1, examples=["30112334"])
+    nueva: str = Field(..., min_length=8, examples=["MiNuevaClave123"])

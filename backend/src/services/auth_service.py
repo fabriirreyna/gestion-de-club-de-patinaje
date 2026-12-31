@@ -1,9 +1,10 @@
+from datetime import datetime, timezone
 from fastapi import HTTPException, status
 from sqlalchemy.orm import Session
 
-from src.core.security import create_access_token, verify_password
+from src.core.security import create_access_token, verify_password, get_password_hash, normalize_dni
 from src.database.models import User, Teacher, Student
-from src.schemas.auth import LoginRequest, MeResponse
+from src.schemas.auth import LoginRequest, MeResponse, ChangePasswordRequest
 from src.enums.enum import UserRole
 
 
@@ -46,3 +47,31 @@ def get_me(db: Session, current_user: User) -> MeResponse:
         role=current_user.role,
         must_change_password=current_user.must_change_password,
     )
+
+def change_password(db: Session, data: ChangePasswordRequest) -> None:
+    clean_dni = normalize_dni(data.dni)
+
+    user = db.query(User).filter(User.dni == clean_dni).first()
+    if not user or not user.is_active:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="DNI o contraseña actual incorrectos",
+        )
+
+    if not verify_password(data.actual, user.password_hash):
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="DNI o contraseña actual incorrectos",
+        )
+
+    if data.nueva == data.actual:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="La nueva contraseña debe ser distinta a la actual",
+        )
+
+    user.password_hash = get_password_hash(data.nueva)
+    user.must_change_password = False
+    user.password_changed_at = datetime.now(timezone.utc)
+    db.commit()
+    

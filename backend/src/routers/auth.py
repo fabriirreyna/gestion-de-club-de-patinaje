@@ -5,7 +5,7 @@ from fastapi import APIRouter, Depends, Response, status
 from src.core.security import ACCESS_TOKEN_EXPIRE_DAYS, COOKIE_NAME, get_current_user
 from src.database.db import SessionDep
 from src.database.models import User
-from src.schemas.auth import LoginRequest, LoginUserResponse, MeResponse
+from src.schemas.auth import LoginRequest, LoginUserResponse, MeResponse, ChangePasswordRequest
 from src.services import auth_service
 
 router = APIRouter(prefix="/api/auth", tags=["Auth"])
@@ -41,3 +41,8 @@ def logout(response: Response):
         samesite="lax",
     )
     return {"message": "Sesión cerrada correctamente"}
+
+@router.patch("/password", status_code=status.HTTP_200_OK)
+def change_password(data: ChangePasswordRequest, db: SessionDep):
+    auth_service.change_password(db=db, data=data)
+    return {"message": "Contraseña actualizada correctamente"}
