@@ -31,3 +31,13 @@ def login(login_data: LoginRequest, response: Response, db: SessionDep):
 @router.get("/me", response_model=MeResponse, status_code=status.HTTP_200_OK)
 def get_me(current_user: Annotated[User, Depends(get_current_user)],db: SessionDep):
     return auth_service.get_me(db=db, current_user=current_user)
+
+@router.post("/logout", status_code=status.HTTP_200_OK)
+def logout(response: Response):
+    response.delete_cookie(
+        key=COOKIE_NAME,
+        httponly=True,
+        secure=IS_PROD,
+        samesite="lax",
+    )
+    return {"message": "Sesión cerrada correctamente"}
