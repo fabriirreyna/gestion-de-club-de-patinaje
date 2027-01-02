@@ -62,6 +62,7 @@ class Student(Base):
     photo_consent = Column(Boolean, nullable=False, default=False, server_default=false())
     has_skates = Column(Boolean, nullable=False, default=False, server_default=false())
     status = Column(Enum(StudentStatus, name="student_status"), nullable=False, default=StudentStatus.ACTIVE)
+    category = Column(Enum(Category, name="category"), nullable=False, default=Category.INICIACION)
 
     user = relationship("User")
 
